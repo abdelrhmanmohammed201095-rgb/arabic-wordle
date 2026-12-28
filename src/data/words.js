@@ -1,4 +1,5 @@
-import { normalize } from '../utils/normalize.js';
+import { normalize, LETTERS } from '../utils/normalize.js';
+import { EXTRA } from './extra.js';
 
 const parse = (s, len) => s.trim().split('|').map(x => {
   const [word, meaning = ''] = x.trim().split(':');
@@ -14,6 +15,7 @@ const EXTRA_4 = extra('قلوب عيون وجوه بيوت دروس علوم ف�
 const EXTRA_5 = extra('مدارس مكاتب ملاعب مطاعم مصانع مساجد منازل شوارع جوامع طلاب كواكب فوارس حدائق مدائن رسائل قبائل وسائل مسائل دفاتر عساكر جواهر سلاسل منابر محاور مشاعر جميلة كريمة سعيدة بعيدة قريبة جديدة قديمة طويلة قصيرة كبيرة صغيرة عظيمة أشجار أنهار أزهار أقمار أمطار أخبار أسرار أفكار ألوان أوطان إنسان إيمان إحسان فرسان غزلان جيران نيران تلميذ معلمة طبيبة كاتبة شاعرة');
 
 const guesses = (answers, more, len) =>
-  new Set([...answers.map(a => a.word), ...more].map(normalize).filter(w => [...w].length === len));
+  new Set([...answers.map(a => a.word), ...more, ...EXTRA].map(normalize)
+    .filter(w => [...w].length === len && [...w].every(c => LETTERS.has(c))));
 export const VALID_GUESSES_4 = guesses(ANSWERS_4, EXTRA_4, 4);
 export const VALID_GUESSES_5 = guesses(ANSWERS_5, EXTRA_5, 5);
