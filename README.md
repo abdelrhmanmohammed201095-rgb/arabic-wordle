@@ -1,2 +1,0 @@
-# arabic-wordle
-arabic wordle 
