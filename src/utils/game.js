@@ -1,7 +1,9 @@
-import { ANSWERS_4, ANSWERS_5 } from '../data/words.js';
+import { ANSWERS_4, ANSWERS_5, VALID_GUESSES_4, VALID_GUESSES_5, WORD_MEANINGS } from '../data/words.js';
 import { normalize } from './normalize.js';
 
 export const MAX = 8;
+export const VALID = { 4: new Set(VALID_GUESSES_4.map(normalize)), 5: new Set(VALID_GUESSES_5.map(normalize)) };
+const entry = word => ({ word, meaning: WORD_MEANINGS[word] });
 export const dayNumber = (d = new Date()) =>
   Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 
@@ -16,12 +18,12 @@ export function evaluate(guess, target) {
 }
 
 export const dailyGame = day =>
-  ({ day, ...ANSWERS_5[(day * 7919) % ANSWERS_5.length], guesses: [] });
+  ({ day, ...entry(ANSWERS_5[(day * 7919) % ANSWERS_5.length]), guesses: [] });
 
 export function randomGame(setting, previous) {
   const len = setting === 'random' ? (Math.random() < 0.5 ? 4 : 5) : Number(setting);
-  const pool = (len === 4 ? ANSWERS_4 : ANSWERS_5).filter(a => a.word !== previous);
-  return { ...pool[Math.floor(Math.random() * pool.length)], guesses: [] };
+  const pool = (len === 4 ? ANSWERS_4 : ANSWERS_5).filter(w => w !== previous);
+  return { ...entry(pool[Math.floor(Math.random() * pool.length)]), guesses: [] };
 }
 
 export const status = g =>
