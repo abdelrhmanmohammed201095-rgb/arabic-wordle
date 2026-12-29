@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import Board from './components/Board.jsx';
 import Keyboard from './components/Keyboard.jsx';
 import { Modal, Help, Stats, Result } from './components/Modals.jsx';
-import { VALID_GUESSES_4, VALID_GUESSES_5 } from './data/words.js';
-import { dailyGame, randomGame, dayNumber, evaluate, status, record, emptyStats } from './utils/game.js';
+import { dailyGame, randomGame, dayNumber, evaluate, status, record, emptyStats, VALID } from './utils/game.js';
 import { normalize, LETTERS } from './utils/normalize.js';
 import { useStored } from './utils/storage.js';
 
@@ -58,7 +57,7 @@ export default function App() {
     if (key === 'Backspace') return setInput(s => s.slice(0, -1));
     if (key === 'Enter') {
       if (input.length < len) return reject('أكمل الحروف أولًا');
-      if (!(len === 4 ? VALID_GUESSES_4 : VALID_GUESSES_5).has(input)) return reject('الكلمة ليست في المعجم');
+      if (!VALID[len].has(input)) return reject('الكلمة ليست في المعجم');
       const next = { ...game, guesses: [...game.guesses, input] };
       setGame(next); setReveal(game.guesses.length); setInput('');
       const result = status(next);
